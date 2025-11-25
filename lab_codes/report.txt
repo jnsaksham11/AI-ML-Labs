@@ -1,0 +1,21 @@
+Part(A):
+test accuracy = 96.67%
+this FFNN predict one one data wrong(actual output = 2, predicted = 1)
+i choose no. of layers is three and neurons per layer is [4, 10, 3], training for 1000 iteration
+reason for choosing no. of neurons 10 in hidden layer because it gives less layer instead of {1.,...., 9} after 10 error does not change as much
+used softmax for output layer and sigmoid for hidden layer because of multilabel output classification problem and used Cros entropy loss because it compare probability distribution correctly with softmax 
+
+part(B):
+SVM+FFNN Pipeline (Target 0) Test Accuracy: 93.33%
+SVM+FFNN Pipeline (Target 1) Test Accuracy: 100.00%
+SVM+FFNN Pipeline (Target 2) Test Accuracy: 100.00%
+svm basic structure use kernel = rbf and c = 1.0 and probability = true for predict prob
+s0,s1,s2 gives 100% accuracy, you can check it
+after combining ffnn, target 0 dataset gives 93.33% else 100%
+ffnn uses [4,3,3] basic nn, trained for 100 iteration for other two classes
+used softmax for output layer and sigmoid for hidden layer because of multilabel output classification problem and used Cros entropy loss because it compare probability distribution correctly with softmax 
+
+overall accuracy:
+1. only svm model
+2. (for target 1 and target 2) svm+ffnn gives 100% and (for target 0and 1) only ffnn gives 100%
+3. (for target 0) svm + ffnn gives 93.33 and (for target 2) it predict wrong only one data
